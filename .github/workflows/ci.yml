@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  api:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install API deps
+        run: pip install -r apps/api/requirements.txt pytest
+      - name: Smoke test (no CSV in CI)
+        env:
+          DATABASE_URL: sqlite+aiosqlite:///./data/ci_test.db
+        run: |
+          mkdir -p data/policies
+          PYTHONPATH=apps/api/src python scripts/seed_policies.py
+          PYTHONPATH=apps/api/src python -c "
+          import asyncio
+          from finsage.infrastructure.database import init_db
+          asyncio.run(init_db())
+          print('DB init OK')
+          "
+
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: cd apps/web && npm ci && npm run build
+        env:
+          NEXT_PUBLIC_API_URL: http://localhost:8000

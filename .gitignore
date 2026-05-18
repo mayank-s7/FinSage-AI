@@ -1,0 +1,38 @@
+# Secrets — never commit real keys or local overrides
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Credentials
+*.pem
+credentials.json
+secrets.json
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Node / Next.js
+node_modules/
+.next/
+dist/
+
+# Local databases & logs
+data/*.db
+data/*.db-journal
+data/*.db-wal
+data/*.db-shm
+*.log
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Payment export — may contain real bank data; keep local only
+payments_new.csv

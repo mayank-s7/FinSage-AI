@@ -1,0 +1,15 @@
+# Optional — use Postgres instead of SQLite
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: finsage
+      POSTGRES_PASSWORD: finsage
+      POSTGRES_DB: finsage
+    ports:
+      - "5432:5432"
+    volumes:
+      - finsage_pg:/var/lib/postgresql/data
+
+volumes:
+  finsage_pg:
